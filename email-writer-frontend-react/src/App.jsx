@@ -26,8 +26,10 @@ function App() {
     const handleSubmit = async () => {
         setLoading(true);
         setError('');
+        // This is when backend is hosted locally
+        // http://localhost:8080/api/email/generate
         try {
-            const response = await axios.post("http://localhost:8080/api/email/generate", {
+            const response = await axios.post("http://ai-email-assistant.eu-north-1.elasticbeanstalk.com/api/email/generate", {
                 emailContent,
                 tone
             });
